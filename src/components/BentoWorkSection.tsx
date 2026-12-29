@@ -46,7 +46,7 @@ export function BentoWorkSection({
             Featured Projects &amp; Peer-Reviewed Publications
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[#A1A1AA] sm:text-base">
-            Production AI auditing platforms, real estate Marketing ROI apps, serverless AP spend governance ERPs, Power BI people analytics, and peer-reviewed research. Select any card to inspect the full case study or open its repository.
+            Production AI auditing platforms, real estate Marketing ROI apps, Cloudflare-proxied Finance &amp; Expense ERPs, AP spend governance systems, Power BI people analytics, and peer-reviewed research. Select any card to inspect the full case study or open its repository.
           </p>
         </div>
 
@@ -92,13 +92,9 @@ export function BentoWorkSection({
             visibleItems.length % 2 === 1 &&
             idx === visibleItems.length - 1;
 
-          // On 2xl+ big screens: All (7) = 6+6, 4+4+4, 6+6; Projects (5) = 6+6, 4+4+4; Publications (2) = 6+6.
+          // On 2xl+ big screens: All (8) = 4+4+4, 4+4+4, 6+6; Projects (6) = 4+4+4, 4+4+4; Publications (2) = 6+6.
           const wideScreenSpan =
-            activeFilter === 'publication'
-              ? '2xl:col-span-6'
-              : idx === 0 || idx === 1 || idx >= 5
-                ? '2xl:col-span-6'
-                : '2xl:col-span-4';
+            item.category === 'publication' ? '2xl:col-span-6' : '2xl:col-span-4';
 
           const spanClass =
             activeFilter !== 'all'
@@ -200,9 +196,11 @@ export function BentoWorkSection({
                       <span className="font-mono text-[11px] text-[#A1A1AA]">
                         {item.category === 'publication'
                           ? 'Academic Publication'
-                          : item.diagramType === 'hr-people-analytics'
-                            ? 'Enterprise BI'
-                            : 'Applied AI System'}
+                          : item.diagramType === 'finance-expense-erp'
+                            ? 'Serverless ERP'
+                            : item.diagramType === 'hr-people-analytics'
+                              ? 'Enterprise BI'
+                              : 'Applied AI System'}
                       </span>
                     )}
 

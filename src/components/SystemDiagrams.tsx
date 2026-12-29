@@ -245,6 +245,141 @@ export function SystemDiagram({ type, expanded = false }: SystemDiagramProps) {
     );
   }
 
+  if (type === 'finance-expense-erp') {
+    return (
+      <div
+        className={`relative w-full ${heightClass} overflow-hidden rounded-xl border border-white/[0.07] bg-[#0B0B0E]/80`}
+      >
+        <svg
+          viewBox="0 0 520 190"
+          className="h-full w-full"
+          role="img"
+          aria-label="Architecture diagram of Finance and Expense Intelligence System Serverless ERP with Cloudflare Pages Functions proxy, Apps Script V8 backend, and RBAC security"
+        >
+          <defs>
+            <pattern id="grid-fin-erp" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path
+                d="M 20 0 L 0 0 0 20"
+                fill="none"
+                stroke="rgba(255,255,255,0.035)"
+                strokeWidth="0.75"
+              />
+            </pattern>
+            <linearGradient id="stroke-fin-erp" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="rgba(255,255,255,0.34)" />
+              <stop offset="50%" stopColor="rgba(255,255,255,0.82)" />
+              <stop offset="100%" stopColor="rgba(255,255,255,0.38)" />
+            </linearGradient>
+          </defs>
+
+          <rect width="520" height="190" fill="url(#grid-fin-erp)" />
+
+          {/* Connecting vectors */}
+          <path d="M 138 84 L 178 84" fill="none" stroke="url(#stroke-fin-erp)" strokeWidth="1.3" />
+          <path d="M 138 106 L 178 106" fill="none" stroke="rgba(255,255,255,0.38)" strokeWidth="1.2" strokeDasharray="3 3" />
+          <path d="M 336 74 C 355 74, 356 46, 374 46" fill="none" stroke="rgba(255,255,255,0.4)" strokeWidth="1.2" />
+          <path d="M 336 95 L 374 95" fill="none" stroke="url(#stroke-fin-erp)" strokeWidth="1.3" />
+          <path d="M 336 116 C 355 116, 356 144, 374 144" fill="none" stroke="rgba(255,255,255,0.4)" strokeWidth="1.2" />
+
+          {/* Left: React + Cloudflare Reverse Proxy */}
+          <g transform="translate(14, 38)">
+            <rect width="124" height="114" rx="10" fill="rgba(24,24,27,0.92)" stroke="rgba(255,255,255,0.22)" />
+            <text x="12" y="23" fill="#A1A1AA" fontSize="7.6" fontFamily="JetBrains Mono">
+              EDGE + CLIENT UI
+            </text>
+            <text x="12" y="42" fill="#FAFAFA" fontSize="10.5" fontFamily="Plus Jakarta Sans" fontWeight="700">
+              React · TS
+            </text>
+            <line x1="12" y1="52" x2="112" y2="52" stroke="rgba(255,255,255,0.1)" />
+            <text x="12" y="69" fill="#D4D4D8" fontSize="7.8" fontFamily="JetBrains Mono">
+              Cloudflare Pages
+            </text>
+            <text x="12" y="84" fill="#A1A1AA" fontSize="7.8" fontFamily="JetBrains Mono">
+              Reverse Proxy
+            </text>
+            <text x="12" y="99" fill="#8E8E98" fontSize="7.4" fontFamily="JetBrains Mono">
+              Admin/Member RBAC
+            </text>
+          </g>
+
+          {/* Center: Apps Script V8 + 18-Col Relational Schema */}
+          <g transform="translate(178, 30)">
+            <rect
+              width="158"
+              height="130"
+              rx="12"
+              fill="rgba(39,39,42,0.56)"
+              stroke="rgba(255,255,255,0.38)"
+              strokeWidth="1.2"
+            />
+            <rect
+              x="8"
+              y="8"
+              width="142"
+              height="114"
+              rx="8"
+              fill="rgba(18,18,21,0.78)"
+              stroke="rgba(255,255,255,0.1)"
+            />
+            <circle cx="138" cy="20" r="3" fill="#FAFAFA" fillOpacity="0.85" />
+            <text x="16" y="25" fill="#A1A1AA" fontSize="7.6" fontFamily="JetBrains Mono">
+              APPS SCRIPT (V8)
+            </text>
+            <text x="16" y="45" fill="#FAFAFA" fontSize="11" fontFamily="Plus Jakarta Sans" fontWeight="700">
+              18-Col Ledger
+            </text>
+            <text x="16" y="62" fill="#D4D4D8" fontSize="7.8" fontFamily="JetBrains Mono">
+              1,000-rd SHA-256
+            </text>
+            <text x="16" y="77" fill="#A1A1AA" fontSize="7.8" fontFamily="JetBrains Mono">
+              LockService Sync
+            </text>
+            <text x="16" y="92" fill="#8E8E98" fontSize="7.6" fontFamily="JetBrains Mono">
+              Shared-Secret Auth
+            </text>
+            <text x="16" y="107" fill="#8E8E98" fontSize="7.6" fontFamily="JetBrains Mono">
+              FY Archiving
+            </text>
+          </g>
+
+          {/* Right: Controls & Governance Outputs */}
+          <g transform="translate(374, 26)">
+            <rect width="132" height="40" rx="8" fill="rgba(24,24,27,0.9)" stroke="rgba(255,255,255,0.18)" />
+            <text x="12" y="18" fill="#FAFAFA" fontSize="9.3" fontFamily="Plus Jakarta Sans" fontWeight="600">
+              TDS &amp; WO/PO Caps
+            </text>
+            <text x="12" y="31" fill="#8E8E98" fontSize="7.8" fontFamily="JetBrains Mono">
+              Project Cost Alerts
+            </text>
+          </g>
+
+          <g transform="translate(374, 75)">
+            <rect width="132" height="40" rx="8" fill="rgba(39,39,42,0.75)" stroke="rgba(255,255,255,0.32)" />
+            <text x="12" y="18" fill="#FAFAFA" fontSize="9.3" fontFamily="Plus Jakarta Sans" fontWeight="600">
+              Viewer-Only Sheets
+            </text>
+            <text x="12" y="31" fill="#A1A1AA" fontSize="7.8" fontFamily="JetBrains Mono">
+              Strict Access Guard
+            </text>
+          </g>
+
+          <g transform="translate(374, 124)">
+            <rect width="132" height="40" rx="8" fill="rgba(24,24,27,0.9)" stroke="rgba(255,255,255,0.18)" />
+            <text x="12" y="18" fill="#FAFAFA" fontSize="9.3" fontFamily="Plus Jakarta Sans" fontWeight="600">
+              Dry-Run Backups
+            </text>
+            <text x="12" y="31" fill="#8E8E98" fontSize="7.8" fontFamily="JetBrains Mono">
+              Drive · ID Counters
+            </text>
+          </g>
+
+          <circle cx="158" cy="84" r="2.5" fill="#FAFAFA" />
+          <circle cx="355" cy="95" r="2.5" fill="#FAFAFA" />
+        </svg>
+      </div>
+    );
+  }
+
   if (type === 'marketing-billing-erp') {
     return (
       <div
@@ -818,8 +953,8 @@ export function HeroArchitectureSchematic() {
     },
     bi: {
       index: 'LAYER 02',
-      title: 'BI, Marketing ROI & AP Governance',
-      detail: 'React Marketing ROI funnels, serverless 22-col AP Billing ERP, Power BI HR/Finance & SQL.',
+      title: 'BI, Marketing ROI & Serverless ERPs',
+      detail: 'Cloudflare-proxied Finance ERP, 22-col AP Billing ERP, React ROI funnels, Power BI & SQL.',
     },
     strategy: {
       index: 'LAYER 03',
@@ -913,10 +1048,10 @@ export function HeroArchitectureSchematic() {
               stroke={activeLayer === 'bi' ? 'rgba(255,255,255,0.42)' : 'rgba(255,255,255,0.12)'}
             />
             <text x="82" y="106" fill="#FAFAFA" fontSize="11" fontFamily="Plus Jakarta Sans" fontWeight="600">
-              02 / BI, ROI &amp; AP Billing ERP
+              02 / BI, Finance &amp; AP ERPs
             </text>
             <text x="82" y="122" fill="#A1A1AA" fontSize="8.8" fontFamily="JetBrains Mono">
-              Power BI · React · Apps Script · SQL
+              Cloudflare · Apps Script · Power BI
             </text>
           </g>
 

@@ -3,6 +3,7 @@ export type WorkCategory = 'project' | 'publication';
 export type DiagramType =
   | 'ai-voice-auditor'
   | 'marketing-roi-funnel'
+  | 'finance-expense-erp'
   | 'marketing-billing-erp'
   | 'hr-people-analytics'
   | 'legal-agentic-rag'
@@ -94,8 +95,14 @@ export interface ContactChannel {
 }
 
 export const RESUME_FILE = {
-  url: '/assets/aistudio/PRATHIK_RESUME_2f6dda5e.pdf',
+  url: '/assets/aistudio/PRATHIK_RESUME_53f24bcf.pdf',
   downloadName: 'PRATHIK_S_Resume.pdf',
+} as const;
+
+export const PROFILE_LINKS = {
+  github: 'https://github.com/prathik0104',
+  linkedin: 'https://www.linkedin.com/in/prathik-jain-3b8901292',
+  portfolio: 'https://prathikjain-portfolio.vercel.app',
 } as const;
 
 export const HERO_DATA = {
@@ -103,12 +110,12 @@ export const HERO_DATA = {
   name: 'PRATHIK S',
   headline: 'Engineering AI Systems, Business Intelligence & Scalable Products.',
   subHeadline:
-    'B.Tech Computer Science (AI & ML) graduate building enterprise BI dashboards, AI-driven automation workflows, and finance-ops analytics web apps—translating complex operational and spend data into actionable business strategy.',
+    'B.Tech (AI & ML) graduate skilled in Python, SQL, and Power BI, building enterprise BI dashboards, AI-driven automation workflows, and finance-ops analytics web apps—translating complex operational and spend data into actionable business strategy.',
   careerObjective:
-    'B.Tech graduate in Computer Science and Engineering (AI & ML) with hands-on experience building enterprise BI dashboards, AI-driven automation workflows, and finance-ops analytics web apps. Skilled in Python, SQL, and Power BI to translate complex operational and spend data into actionable business strategy. Seeking roles in Business & Data Analytics, Product Management, or AI Strategy & Operations to drive measurable revenue growth, workflow efficiency, and data-backed decision-making.',
+    'B.Tech (AI & ML) graduate skilled in Python, SQL, and Power BI, experienced in building enterprise BI dashboards, AI-driven automation workflows, and finance-ops analytics web apps. Translating complex operational and spend data into actionable business strategy, seeking Business & Data Analytics, Product Management, or AI Strategy roles to drive measurable efficiency and data-backed decisions.',
   highlights: [
     { value: '8.73 / 10', label: 'B.Tech CSE (AI & ML) GPA' },
-    { value: '05', label: 'Production AI & BI Projects' },
+    { value: '06', label: 'Production AI & BI Projects' },
     { value: '02', label: 'Peer-Reviewed Publications' },
     { value: '1,000+', label: 'Symposium Participants Led' },
   ],
@@ -127,11 +134,11 @@ export const WORK_ITEMS: WorkItem[] = [
     githubUrl: 'https://github.com/prathik0104/Hiliving-AI-Auditor',
     techStack: ['Python', 'Streamlit', 'Gemini API', 'Google Sheets', 'Multimodal OCR'],
     summary:
-      'Engineered a Gemini-powered call auditing pipeline analyzing Tamil, Tanglish, and English recordings to classify commercial lead intent, linked with CRM telephony logs and register OCR via Google Sheets for calls-to-visit tracking.',
+      'Engineered a Gemini-powered call auditing pipeline analyzing Tamil, Tanglish, and English recordings to classify lead intent, linked with CRM telephony logs and register OCR via Google Sheets for calls-to-visit tracking.',
     architectureNotes: [
       'Engineered a multi-lingual Gemini API voice auditing pipeline classifying Tamil, Tanglish, and English pre-sales calls for commercial lead intent and sentiment.',
       'Linked CRM telephony logs with daily register OCR conversion records via Google Sheets for end-to-end calls-to-visit tracking.',
-      'Built a Streamlit analytics dashboard featuring Role-Based Access Control (RBAC), KPI leaderboards, and automated Excel exports for sales leadership.',
+      'Built a Streamlit analytics dashboard with Role-Based Access Control (RBAC), KPI leaderboards, and automated Excel exports.',
     ],
     keyOutcomes: [
       'Automated end-to-end pre-sales call sentiment auditing and commercial lead qualification across multilingual voice logs.',
@@ -153,7 +160,7 @@ export const WORK_ITEMS: WorkItem[] = [
     githubUrl: 'https://github.com/prathik0104/hiliving-marketing-roi',
     techStack: ['React', 'TypeScript', 'Recharts', 'SheetJS', 'Unit Economics'],
     summary:
-      'Built a client-side React/TypeScript web app (Recharts, SheetJS) evaluating multi-agency ad spend against site visits and bookings across five developments.',
+      'Built a client-side React/TypeScript web app (Recharts, SheetJS) evaluating multi-agency ad spend against site visits and bookings across five developments, with conversion funnels, CPL/CPSV/CPB scorecards, and instant Excel ingestion.',
     architectureNotes: [
       'Implemented instant client-side Excel ingestion via SheetJS across five real estate developments without server preprocessing overhead.',
       'Designed dynamic Recharts conversion funnel charts and unit-economics scorecards tracking Cost Per Lead (CPL), Cost Per Site Visit (CPSV), and Cost Per Booking (CPB).',
@@ -168,8 +175,40 @@ export const WORK_ITEMS: WorkItem[] = [
     gridSpan: 'standard',
   },
   {
-    id: 'hiliving-marketing-billing',
+    id: 'hiliving-finance-expense-erp',
     indexLabel: '03 /',
+    category: 'project',
+    title: 'Finance & Expense Intelligence System (Serverless ERP)',
+    subtitle: 'Cloudflare Reverse-Proxied ERP with Hardened Auth & RBAC',
+    year: '2026',
+    venueOrContext: 'HiLiving Projects · Finance Ops & AP Automation',
+    badgeText: 'PRODUCTION ERP',
+    techStack: [
+      'React',
+      'TypeScript',
+      'Cloudflare Pages Functions',
+      'Google Apps Script (V8)',
+      'Google Sheets',
+      'RBAC',
+    ],
+    summary:
+      'Architected a serverless React/TypeScript ERP fronted by a Cloudflare Pages Functions reverse proxy and Google Apps Script (V8) backend, backed by an 18-column relational Sheets schema for various projects, TDS math, WO/PO cap alerts, and FY archiving.',
+    architectureNotes: [
+      'Fronted the React/TypeScript ERP with a Cloudflare Pages Functions reverse proxy routing requests securely to a Google Apps Script (V8) backend backed by an 18-column relational Google Sheets schema.',
+      'Implemented constant-time shared-secret validation, 1,000-round salted SHA-256 authentication, and LockService write serialization to prevent concurrent ledger corruption.',
+      'Enforced Admin/Member RBAC with Viewer-only sheet access, automated TDS calculations, WO/PO cap alerts, FY archiving, dry-run Google Drive backups, and persistent ID counters.',
+    ],
+    keyOutcomes: [
+      'Replaced manual finance spreadsheets with a zero-cost, security-hardened serverless ERP spanning multiple real estate projects.',
+      'Eliminated race conditions and unauthorized edits via LockService serialization, Viewer-only sheet isolation, and constant-time secret verification.',
+      'Automated TDS math, WO/PO budget cap alerts, fiscal-year archiving, and dry-run Drive backups with persistent ID sequencing.',
+    ],
+    diagramType: 'finance-expense-erp',
+    gridSpan: 'wide',
+  },
+  {
+    id: 'hiliving-marketing-billing',
+    indexLabel: '04 /',
     category: 'project',
     title: 'Marketing Billing & Agency Scorecard (AP & Spend Governance ERP)',
     subtitle: 'Zero-Cost Serverless AP Ledger & Two-Way Google Sheets Sync',
@@ -179,10 +218,10 @@ export const WORK_ITEMS: WorkItem[] = [
     githubUrl: 'https://github.com/prathik0104/Hiliving-Marketing-Billing',
     techStack: ['React', 'Vite', 'Apps Script REST API', 'Google Sheets', 'Vercel'],
     summary:
-      'Architected a zero-cost serverless web app (React, Vite, Vercel) synced two-way with Google Sheets via Apps Script REST API as a 22-column SSOT ledger for AP reconciliation across Grand Total, Advance Paid, Balance/Partial, and On-Hold statuses with UTR, GST/TDS, and exception tracking.',
+      'Architected a zero-cost React/Vite/Vercel web app synced two-way with Google Sheets (Apps Script REST API) as a 22-column SSOT ledger for AP reconciliation (Advance, Partial, On-Hold, UTR), with Project/Cost Centre/Date-Basis filtering for cash-flow visibility.',
     architectureNotes: [
       'Architected a zero-cost serverless React, Vite, and Vercel finance-ops platform backed by a 22-column Single Source of Truth (SSOT) Google Sheets ledger via Apps Script REST API.',
-      'Built bidirectional two-way AP reconciliation workflows tracking Grand Total, Advance Paid, Balance/Partial, and On-Hold invoice states alongside UTR references, GST/TDS deductions, and exception flags.',
+      'Built bidirectional two-way AP reconciliation workflows tracking Advance, Partial, On-Hold, and UTR statuses alongside GST/TDS deductions and exception flags.',
       'Implemented real-time KPI scorecards with Project, Cost Centre, and Date-Basis filtering for executive spend visibility and cash-flow tracking.',
     ],
     keyOutcomes: [
@@ -191,11 +230,11 @@ export const WORK_ITEMS: WorkItem[] = [
       'Delivered Project, Cost Centre, and Date-Basis KPI scorecards for accurate cash-flow tracking at zero infrastructure cost.',
     ],
     diagramType: 'marketing-billing-erp',
-    gridSpan: 'wide',
+    gridSpan: 'standard',
   },
   {
     id: 'enterprise-hr-analytics',
-    indexLabel: '04 /',
+    indexLabel: '05 /',
     category: 'project',
     title: 'Enterprise HR & Compensation People Analytics Dashboard',
     subtitle: 'Multi-Page Power BI MIS & Centralized Workforce Pipeline',
@@ -203,7 +242,7 @@ export const WORK_ITEMS: WorkItem[] = [
     venueOrContext: 'HiLiving Projects · Enterprise Business Intelligence',
     techStack: ['Power BI', 'MIS Reporting', 'Cost Centre Allocation', 'Compliance Analytics'],
     summary:
-      'Developed a multi-page Power BI dashboard consolidating headcount, departmental hierarchies, payroll compensation, statutory compliance, and attrition MIS reporting for leadership.',
+      'Developed a multi-page Power BI dashboard consolidating headcount, departmental hierarchies, payroll compensation, statutory compliance, and attrition MIS reporting for executive leadership.',
     architectureNotes: [
       'Modeled organizational headcount, departmental reporting hierarchies, and payroll compensation bands in a unified multi-page Power BI semantic layer.',
       'Automated statutory compliance tracking, employee attrition trend analysis, and Management Information System (MIS) reporting across operational units.',
@@ -219,7 +258,7 @@ export const WORK_ITEMS: WorkItem[] = [
   },
   {
     id: 'agentic-legal-framework',
-    indexLabel: '05 /',
+    indexLabel: '06 /',
     category: 'project',
     title: 'Agentic AI Framework for Legal Assistance & Judicial Navigation',
     subtitle: 'Autonomous RAG Orchestration & Multi-Language Legal Guidance',
@@ -243,7 +282,7 @@ export const WORK_ITEMS: WorkItem[] = [
   },
   {
     id: 'pub-ijert-2026',
-    indexLabel: '06 /',
+    indexLabel: '07 /',
     category: 'publication',
     title: 'Agentic AI For Legal Assistance',
     subtitle: 'International Journal of Engineering Research & Technology (IJERT)',
@@ -269,7 +308,7 @@ export const WORK_ITEMS: WorkItem[] = [
   },
   {
     id: 'pub-scopus-aip-2025',
-    indexLabel: '07 /',
+    indexLabel: '08 /',
     category: 'publication',
     title:
       'Multi-Model Approach: Combining Ensemble Regression and Deep Learning for Movie Revenue Estimation',
@@ -292,7 +331,7 @@ export const WORK_ITEMS: WorkItem[] = [
     citation:
       'Prathik S, "Multi-Model Approach: Combining Ensemble Regression and Deep Learning for Movie Revenue Estimation," AIP Conference Proceedings — ICCETSP (Scopus-Indexed), 2025.',
     diagramType: 'scopus-aip-paper',
-    gridSpan: 'full',
+    gridSpan: 'wide',
   },
 ];
 
@@ -305,14 +344,14 @@ export const WORK_EXPERIENCE: ExperienceItem[] = [
     location: 'Chennai, India',
     pillars: [
       {
-        title: 'BI & Analytics Web Apps',
+        title: 'BI & Analytics Apps',
         detail:
           'Built Power BI dashboards (Pre-Sales, Finance, HR) and a React Marketing ROI app tracking CPL, CPSV, and CPB across five real estate developments.',
       },
       {
         title: 'Finance Ops & AP Automation',
         detail:
-          'Architected a zero-cost Marketing Billing & Agency Scorecard (React, Vite, Apps Script) replacing Excel trackers with two-way synced advance, partial, and UTR reconciliation.',
+          'Architected zero-cost Finance & Expense Intelligence and Marketing Billing ERPs (React, Cloudflare, Apps Script) replacing manual trackers with TDS, WO/PO, and UTR reconciliation.',
       },
       {
         title: 'AI Products & Automation',
@@ -409,7 +448,15 @@ export const SKILL_MODULES: SkillModule[] = [
       },
       {
         name: 'AP Reconciliation',
-        application: 'Two-way invoice ledger governance tracking Grand Total, Advance Paid, Balance/Partial, UTR & GST/TDS.',
+        application: 'Two-way invoice ledger governance tracking Advance, Partial, On-Hold, UTR & GST/TDS.',
+      },
+      {
+        name: 'TDS Compliance',
+        application: 'Automated TDS math, statutory deduction tracking, and fiscal-year archiving in serverless ERPs.',
+      },
+      {
+        name: 'WO/PO Tracking',
+        application: 'Work order / purchase order budget cap alerts and multi-project commitment monitoring.',
       },
       {
         name: 'Cost Centre Allocation',
@@ -489,8 +536,16 @@ export const SKILL_MODULES: SkillModule[] = [
         application: 'HiLiving AI Auditor analytics interface featuring RBAC and KPI leaderboards.',
       },
       {
-        name: 'Google Sheets & Apps Script REST API',
-        application: 'Two-way synced 22-column SSOT database and automated CRM register integration.',
+        name: 'Cloudflare Pages Functions',
+        application: 'Reverse-proxy serverless edge layer shielding Google Apps Script ERP endpoints with secret validation.',
+      },
+      {
+        name: 'Google Sheets & Apps Script',
+        application: 'Two-way synced 18-col & 22-col SSOT relational schemas with LockService serialization and Drive backups.',
+      },
+      {
+        name: 'RBAC',
+        application: 'Admin/Member access control, salted SHA-256 auth, and Viewer-only sheet isolation across web apps.',
       },
       {
         name: 'Vercel',

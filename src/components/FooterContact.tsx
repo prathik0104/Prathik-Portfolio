@@ -1,5 +1,5 @@
-import { Check, Copy, ExternalLink } from 'lucide-react';
-import { CONTACT_CHANNELS } from '../data/portfolioData';
+import { Check, Copy, ExternalLink, Github } from 'lucide-react';
+import { CONTACT_CHANNELS, PROFILE_LINKS } from '../data/portfolioData';
 
 interface FooterContactProps {
   copiedId: string | null;
@@ -87,7 +87,23 @@ export function FooterContact({ copiedId, onCopy }: FooterContactProps) {
         {/* Quiet Editorial Footer Bar */}
         <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-white/[0.08] pt-6 text-xs text-[#A1A1AA] sm:flex-row sm:items-center">
           <p className="font-mono">© 2026 PRATHIK S. All rights reserved.</p>
-          <p className="font-mono">B.Tech CSE (AI &amp; ML) · Chennai, India</p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono">
+            <a
+              href={PROFILE_LINKS.github}
+              target="_blank"
+              rel="noreferrer noopener"
+              aria-label="Open Prathik S GitHub profile in a new tab"
+              className="inline-flex items-center gap-1.5 text-[#D4D4D8] transition-colors hover:text-[#FAFAFA]"
+            >
+              <Github className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>github.com/prathik0104</span>
+              <ExternalLink className="h-3 w-3 opacity-75" aria-hidden="true" />
+            </a>
+            <span aria-hidden="true" className="hidden text-[#52525B] sm:inline">
+              ·
+            </span>
+            <p>B.Tech CSE (AI &amp; ML) · Chennai, India</p>
+          </div>
         </div>
       </div>
     </footer>
